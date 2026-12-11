@@ -194,20 +194,11 @@ Helper.prototype.validateXSD = function(xml, done) {
     return done(new Error('XML is not defined'));
   }
 
-  SchemaValidator.validateXML(xml, BPMN_XSD, function(err, result) {
-
-    if (err) {
-      return done(err);
-    }
-
-    try {
-      expect(result.valid).to.be.true;
-    } catch (assertionError) {
-      return done(assertionError);
-    }
-
+  SchemaValidator.validateXML(xml, BPMN_XSD).then(function(result) {
+    expect(result.valid).to.be.true;
+  }).then(function() {
     return done();
-  });
+  }, done);
 };
 
 Helper.prototype.testExecute = function(script, bpmn, callback) {
