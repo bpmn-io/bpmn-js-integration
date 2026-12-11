@@ -63,7 +63,7 @@
     "bpmn-js-cli": "^2.4.0",
     "bpmn-moddle": "^10.4.0",
     "min-dash": "^5.0.0",
-    "puppeteer-core": "^25.10.0",
+    "puppeteer-core": "^26.0.0",
     "which": "^7.0.0"
   },
   "allowScripts": {
