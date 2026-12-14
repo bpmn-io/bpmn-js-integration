@@ -4,7 +4,7 @@ set -e -o pipefail
 
 export TOOLKIT_VERSION="$(node -p "require('bpmn-js/package.json').version")"
 BRANCH_NAME="submit-$TOOLKIT_VERSION"
-FORK_REPO="https://$BPMN_IO_TOKEN@github.com/bpmn-io/bpmn-miwg-test-suite.git"
+FORK_REPO="https://x-access-token:$GITHUB_TOKEN@github.com/bpmn-io/bpmn-miwg-test-suite.git"
 
 git -C $MIWG_PATH switch -c $BRANCH_NAME
 
@@ -22,8 +22,8 @@ node $(dirname $0)/update-tools-list.js
 
 cd $MIWG_PATH
 
-git config user.email "$BPMN_IO_EMAIL"
-git config user.name "$BPMN_IO_USERNAME"
+git config user.email "$GIT_USER_EMAIL"
+git config user.name "$GIT_USER_NAME"
 git config push.default simple
 
 git add -A
