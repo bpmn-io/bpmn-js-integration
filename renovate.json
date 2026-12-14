@@ -2,5 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>bpmn-io/renovate-config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "bump toolkit ranges on every release",
+      "matchPackageNames": [
+        "bpmn-js",
+        "bpmn-moddle"
+      ],
+      "rangeStrategy": "bump"
+    }
   ]
 }
