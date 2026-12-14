@@ -36,10 +36,26 @@ jobs:
       uses: bpmn-io/actions/setup@eb6bc0e297d80fa1c7c7404315175df600e43672 # latest
     - name: Create submission files
       run: npm run miwg
+    - name: Create app token
+      id: app-token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      with:
+        client-id: ${{ vars.BPMN_IO_SYNC_CLIENT_ID }}
+        private-key: ${{ secrets.BPMN_IO_SYNC_PRIVATE_KEY }}
+        repositories: bpmn-miwg-test-suite
+        permission-contents: write
+    - name: Get app bot user id
+      id: bot
+      env:
+        GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+      run: |
+        user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+        echo "user-id=$user_id" >> "$GITHUB_OUTPUT"
     - name: Prepare pull request
       env:
-        BPMN_IO_TOKEN: ${{ secrets.BPMN_IO_TOKEN }}
-        BPMN_IO_EMAIL: ${{ secrets.BPMN_IO_EMAIL }}
-        BPMN_IO_USERNAME: ${{ secrets.BPMN_IO_USERNAME }}
+        GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        GIT_USER_NAME: ${{ steps.app-token.outputs.app-slug }}[bot]
+        GIT_USER_EMAIL: ${{ steps.bot.outputs.user-id }}+${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com
         UPDATE_DEMO_YEAR: "${{ inputs.update_demo_year }}"
       run: ./tasks/prepare-submission.sh
