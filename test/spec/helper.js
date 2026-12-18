@@ -3,7 +3,6 @@
 var path = require('path'),
     fs = require('fs'),
     async = require('async'),
-    glob = require('glob'),
     semver = require('semver');
 
 var {
@@ -293,7 +292,7 @@ module.exports.describeSuite = function(suiteName, baseDir, validate, options = 
 
     var helper = new Helper(baseDir, suiteName);
 
-    var diagramFiles = glob.sync(options.glob || '*.bpmn', { cwd: baseDir });
+    var diagramFiles = fs.globSync(options.glob || '*.bpmn', { cwd: baseDir });
 
     diagramFiles.forEach(function(file) {
 

@@ -1,6 +1,5 @@
 
-const glob = require('glob'),
-      fs = require('fs'),
+const fs = require('fs'),
       path = require('path');
 
 const Helper = require('../helper');
@@ -50,7 +49,7 @@ function postprocess() {
   patchOutputFiles();
 
   function removeExcessiveRoundtripFiles() {
-    const roundtripFiles = glob.sync('*.bpmn', { cwd: BASE });
+    const roundtripFiles = fs.globSync('*.bpmn', { cwd: BASE });
 
     roundtripFiles.forEach(function(f) {
       if (/-\d+-imported-[2-9]\.bpmn$/g.test(f)) {
@@ -62,7 +61,7 @@ function postprocess() {
   function renameExports() {
 
     // rename export (bpmn|svg|png) files
-    const exportFiles = glob.sync('*-export-+([0-9])-imported.@(bpmn|png|svg)', { cwd: BASE });
+    const exportFiles = fs.globSync('*-export-+([0-9])-imported.@(bpmn|png|svg)', { cwd: BASE });
 
     exportFiles.forEach(function(f) {
       const base = path.basename(f),
@@ -77,7 +76,7 @@ function postprocess() {
   function renameImports() {
 
     // rename import (svg|png) files
-    const importFiles = glob.sync('**/*.+(svg|png)', { cwd: BASE });
+    const importFiles = fs.globSync('**/*.+(svg|png)', { cwd: BASE });
 
     importFiles.forEach(function(f) {
       const base = path.basename(f),
@@ -92,7 +91,7 @@ function postprocess() {
   function renameRoundtrips() {
 
     // rename roundtrip (bpmn) files
-    const roundtripFiles = glob.sync('*.bpmn', { cwd: BASE });
+    const roundtripFiles = fs.globSync('*.bpmn', { cwd: BASE });
 
     roundtripFiles.forEach(function(f) {
       const base = path.basename(f),
@@ -108,7 +107,7 @@ function postprocess() {
 
     // patch path names in html / json files
     // to match renamed resources
-    const outputFiles = glob.sync('**/*.+(html|json)', { cwd: BASE });
+    const outputFiles = fs.globSync('**/*.+(html|json)', { cwd: BASE });
 
     outputFiles.forEach(function(f) {
 
