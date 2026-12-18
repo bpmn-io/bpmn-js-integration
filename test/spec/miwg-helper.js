@@ -1,6 +1,6 @@
 'use strict';
 
-const glob = require('glob');
+const { globSync } = require('fs');
 const { join } = require('path');
 
 module.exports.resourcePath = resourcePath;
@@ -23,7 +23,7 @@ function resourcePath(file) {
 function submissionPath() {
   const baseDir = resourcePath();
 
-  const submission = glob.sync('bpmn.io (Camunda Modeler) */', { cwd: baseDir })[0];
+  const submission = globSync('bpmn.io (Camunda Modeler) */', { cwd: baseDir })[0];
 
   return join(baseDir, submission);
 }
