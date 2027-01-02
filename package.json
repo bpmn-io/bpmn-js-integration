@@ -60,7 +60,7 @@
   "dependencies": {
     "bpmn-js": "^18.33.1",
     "bpmn-js-cli": "^2.4.0",
-    "bpmn-moddle": "^10.4.0",
+    "bpmn-moddle": "^10.6.0",
     "min-dash": "^5.0.0",
     "puppeteer-core": "^26.0.0",
     "which": "^7.0.0"
